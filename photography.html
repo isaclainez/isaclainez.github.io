@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-i18n="meta.title.photo">Photography | Isac Lainez</title>
+<title>Photography | Isac Lainez</title>
 <meta name="description" content="Photos of telescopes, night skies and trails by Isac Lainez.">
-<!-- After publishing, change images/social-card.jpg to the full address of the image -->
+<meta name="theme-color" content="#060912">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Photography | Isac Lainez">
 <meta property="og:description" content="Telescopes, night skies and trails.">
-<meta property="og:image" content="images/social-card.jpg">
+<meta property="og:image" content="https://isaclainez.github.io/images/social-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,6 +21,8 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <div class="bg-space" aria-hidden="true"></div>
 
 <header class="nav">
@@ -28,23 +30,29 @@
     <a href="index.html" class="brand">Isac Lainez</a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
     <ul class="nav-links">
-      <li><a href="index.html#research" data-i18n="nav.research">Research</a></li>
-      <li><a href="index.html#experience" data-i18n="nav.experience">Experience</a></li>
-      <!-- <li><a href="index.html#publications" data-i18n="nav.publications">Publications</a></li> -->
-      <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
-      <li><a href="photography.html" aria-current="page" data-i18n="nav.photography">Photography</a></li>
-      <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
-      <li><button class="lang-toggle" type="button" data-lang-toggle lang="es" aria-label="Ver en español">ES</button></li>
-      <li><a class="nav-cv" href="files/Isac_Lainez_CV.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">CV</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <!-- <li><a href="research.html#publications">Publications</a></li> -->
+      <li><a href="posters.html" data-es="Pósteres">Posters</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="photography.html" aria-current="page">Photography</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a class="nav-cv" href="CV/Isac_CV_GRADUATED_SCHOOL_website.pdf" target="_blank" rel="noopener">CV</a></li>
     </ul>
+    <div class="nav-tools">
+      <select class="lang-select notranslate" data-lang-select aria-label="Language">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
   </div>
 </header>
 
-<main class="container">
+<main class="container" id="main">
 
   <header class="page-header banner">
-    <h1 data-i18n="nav.photography">Photography</h1>
-    <p data-i18n="photo.intro">
+    <h1>Photography</h1>
+    <p>
       A running collection of shots from wherever I happen to be: hikes, night skies, telescopes and
       anything else that catches my eye. Nothing professional. Select a photo to see it full size.
     </p>
@@ -54,29 +62,25 @@
     To add a photo, copy one <button class="photo"> block.
     data-meta    = short line shown above the caption (place and date)
     data-caption = longer text shown in the full-size view
-    Spanish versions of these go in i18n.js (keys photo.N.meta, photo.N.caption, photo.N.alt, photo.N.place)
   -->
   <section class="gallery" aria-label="Photo gallery">
 
     <button class="photo" type="button" data-meta="Tela, Honduras, October 14, 2023"
-            data-caption="Taken on the beach in Tela, Honduras, after the annular eclipse."
-            data-i18n-attrs="data-meta:photo.1.meta,data-caption:photo.1.caption">
-      <img src="images/tela_space-2.jpg" alt="Beach in Tela, Honduras, after the annular eclipse" loading="lazy" data-i18n-attrs="alt:photo.1.alt">
-      <figcaption><small data-i18n="photo.1.date">Oct 14, 2023</small>Tela, Honduras</figcaption>
+            data-caption="Taken on the beach in Tela, Honduras, after the annular eclipse.">
+      <img src="images/tela_space-2.jpg" alt="Beach in Tela, Honduras, after the annular eclipse" loading="lazy">
+      <figcaption><small>Oct 14, 2023</small>Tela, Honduras</figcaption>
     </button>
 
     <button class="photo" type="button" data-meta="New Mexico, June 4, 2026"
-            data-caption="The Very Large Array in New Mexico, with the antennas visible in the distance."
-            data-i18n-attrs="data-meta:photo.2.meta,data-caption:photo.2.caption">
-      <img src="images/vla.jpg" alt="Antennas of the Very Large Array in New Mexico" loading="lazy" data-i18n-attrs="alt:photo.2.alt">
-      <figcaption><small data-i18n="photo.2.date">Jun 4, 2026</small><span data-i18n="photo.2.place">Very Large Array, New Mexico</span></figcaption>
+            data-caption="The Very Large Array in New Mexico, with the antennas visible in the distance.">
+      <img src="images/vla.jpg" alt="Antennas of the Very Large Array in New Mexico" loading="lazy">
+      <figcaption><small>Jun 4, 2026</small><span data-es="Very Large Array, Nuevo México">Very Large Array, New Mexico</span></figcaption>
     </button>
 
     <button class="photo" type="button" data-meta="Green Bank, West Virginia, June 2, 2025"
-            data-caption="The 100-meter Robert C. Byrd Green Bank Telescope at the Green Bank Observatory in West Virginia."
-            data-i18n-attrs="data-meta:photo.3.meta,data-caption:photo.3.caption">
-      <img src="images/gbt.jpg" alt="The Green Bank Telescope in West Virginia" loading="lazy" data-i18n-attrs="alt:photo.3.alt">
-      <figcaption><small data-i18n="photo.3.date">Jun 2, 2025</small><span data-i18n="photo.3.place">Green Bank Telescope, West Virginia</span></figcaption>
+            data-caption="The 100-meter Robert C. Byrd Green Bank Telescope at the Green Bank Observatory in West Virginia.">
+      <img src="images/gbt.jpg" alt="The Green Bank Telescope in West Virginia" loading="lazy">
+      <figcaption><small>Jun 2, 2025</small><span>Green Bank Telescope, West Virginia</span></figcaption>
     </button>
 
     <button class="photo" type="button" data-meta="Flight from FL to PR, 2025" data-caption="A scenic flight from Florida to Puerto Rico.">
@@ -113,13 +117,13 @@
   <div class="lightbox-bar">
     <p class="lightbox-caption"></p>
     <div class="lightbox-controls">
-      <button class="round-btn" type="button" data-prev aria-label="Previous photo" data-i18n-attrs="aria-label:ui.prevPhoto">
+      <button class="round-btn" type="button" data-prev aria-label="Previous photo">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
-      <button class="round-btn" type="button" data-next aria-label="Next photo" data-i18n-attrs="aria-label:ui.nextPhoto">
+      <button class="round-btn" type="button" data-next aria-label="Next photo">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
-      <button class="round-btn" type="button" data-close aria-label="Close" data-i18n-attrs="aria-label:ui.close">
+      <button class="round-btn" type="button" data-close aria-label="Close">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
@@ -128,13 +132,14 @@
 
 <footer class="footer footer-home">
   <a href="index.html" class="imgtxt">
-    <img src="images/Webb_spacecraft_artist_s_impression_pillars_dt Background Removed.png" width="250" alt="">
-    <span data-i18n="footer.home">Home</span>
+    <img src="images/webb-footer.png" width="250" height="250" alt="">
+    <span>Home</span>
   </a>
   <p class="footer-copy">© <span data-year>2026</span> Isac Lainez</p>
+  <p class="credit notranslate">Galaxy images, dithered from the originals (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>): Stephan's Quintet by <a href="https://esawebb.org/images/weic2208b/" target="_blank" rel="noopener">NASA, ESA, CSA, and STScI</a>; spiral galaxy LEDA 2046648 by <a href="https://esawebb.org/images/potm2301a/" target="_blank" rel="noopener">ESA/Webb, NASA &amp; CSA, A. Martel</a>.</p>
 </footer>
 
-<script src="i18n.js"></script>
 <script src="script.js"></script>
+<script src="translate.js"></script>
 </body>
 </html>

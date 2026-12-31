@@ -1,5 +1,28 @@
-// Translation helper from i18n.js (falls back to English if that file is missing)
-var t = window.t || function (key, english) { return english; };
+// ---------- Small message at the bottom of the screen ----------
+function showToast(text) {
+  var box = document.querySelector('.toast');
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'toast';
+    box.setAttribute('role', 'status');
+    document.body.appendChild(box);
+  }
+  box.textContent = text;
+  void box.offsetWidth;   // let the browser draw it hidden first, so it can fade in
+  box.classList.add('show');
+  clearTimeout(box.timer);
+  box.timer = setTimeout(function () { box.classList.remove('show'); }, 4000);
+}
+
+// ---------- Email button: opens the mail app and copies the address ----------
+document.querySelectorAll('[data-copy-email]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText('isac.lainez@upr.edu').then(function () {
+      showToast('Email address copied');
+    }).catch(function () {});
+  });
+});
 
 // ---------- Footer year ----------
 document.querySelectorAll('[data-year]').forEach(function (el) {
@@ -9,32 +32,70 @@ document.querySelectorAll('[data-year]').forEach(function (el) {
 // ---------- Local time in Mayagüez (useful for scheduling calls) ----------
 (function () {
   function tick() {
-    var el = document.getElementById('localTime');   // looked up each time: the language switch rebuilds it
+    var el = document.getElementById('localTime');   // looked up each time: the translation can rebuild it
     if (!el) return;
-    el.textContent = new Date().toLocaleTimeString(window.siteLang === 'es' ? 'es-PR' : 'en-US', {
+    el.textContent = new Date().toLocaleTimeString('en-US', {
       hour: 'numeric', minute: '2-digit', timeZone: 'America/Puerto_Rico'
     });
   }
   tick();
   setInterval(tick, 30000);
-  document.addEventListener('langchange', tick);
 })();
 
-// ---------- Pulse at a real pulsar's period ----------
+// ---------- Pulses in the banner: pause while off screen, to save battery ----------
 (function () {
-  var pulse = document.querySelector('.pulse[data-period]');
-  if (!pulse) return;
-  var PULSES_PER_LOOP = 16;   // the drawn pulse train repeats every 16 pulses
-  var period = parseFloat(pulse.getAttribute('data-period')) || 1.3373;
-  var slowdown = parseFloat(pulse.getAttribute('data-slowdown')) || 1;
-  pulse.style.setProperty('--pulse-speed', (period * slowdown * PULSES_PER_LOOP).toFixed(3) + 's');
+  var pulse = document.querySelector('.pulse');
+  if (!pulse || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries) {
+    pulse.classList.toggle('offscreen', !entries[0].isIntersecting);
+  }).observe(pulse);
+})();
 
-  // pause while the banner is off screen, to save battery
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      pulse.classList.toggle('offscreen', !entries[0].isIntersecting);
-    }).observe(pulse);
+// ---------- Talks and posters filter ----------
+(function () {
+  var buttons = document.querySelectorAll('[data-show]');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var show = btn.getAttribute('data-show');
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+      document.querySelectorAll('[data-kind]').forEach(function (item) {
+        item.hidden = show !== 'all' && item.getAttribute('data-kind') !== show;
+      });
+    });
+  });
+})();
+
+// ---------- Sections: gentle entrance, and the current one marked in the menu ----------
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var entrance = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        entrance.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.section-grid > :not(.section-title), .poster-card').forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;   // already on screen
+      el.classList.add('reveal');
+      entrance.observe(el);
+    });
   }
+
+  var links = document.querySelectorAll('.nav-links a[href^="#"]');
+  if (!links.length) return;
+  var middle = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      links.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + entry.target.id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -54% 0px' });   // a thin line across the middle of the screen
+  document.querySelectorAll('.hero, .section').forEach(function (section) { middle.observe(section); });
 })();
 
 // ---------- Mobile navigation ----------
@@ -47,13 +108,18 @@ document.querySelectorAll('[data-year]').forEach(function (el) {
   function label() {
     var open = nav.classList.contains('open');
     toggle.setAttribute('aria-expanded', open);
-    toggle.setAttribute('aria-label', open ? t('ui.menuClose', 'Close menu') : t('ui.menuOpen', 'Open menu'));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
   toggle.addEventListener('click', function () { nav.classList.toggle('open'); label(); });
   nav.querySelectorAll('.nav-links a').forEach(function (a) {
     a.addEventListener('click', function () { nav.classList.remove('open'); label(); });
   });
-  document.addEventListener('langchange', label);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !nav.classList.contains('open')) return;
+    nav.classList.remove('open');
+    label();
+    toggle.focus();
+  });
   label();
 })();
 
@@ -79,7 +145,6 @@ document.querySelectorAll('[data-year]').forEach(function (el) {
   root.style.setProperty('--delay', DELAY + 'ms');
 
   slides.forEach(function (slide, i) {
-    slide.setAttribute('role', 'group');
     slide.setAttribute('aria-roledescription', 'slide');
     var dot = document.createElement('button');
     dot.type = 'button';
@@ -90,10 +155,9 @@ document.querySelectorAll('[data-year]').forEach(function (el) {
   var dots = Array.prototype.slice.call(dotsWrap.children);
 
   function labels() {
-    var of = t('ui.of', 'of');
-    slides.forEach(function (s, i) { s.setAttribute('aria-label', (i + 1) + ' ' + of + ' ' + slides.length); });
-    dots.forEach(function (d, i) { d.setAttribute('aria-label', t('ui.showSlide', 'Show slide') + ' ' + (i + 1)); });
-    if (toggle) toggle.setAttribute('aria-label', userPaused ? t('ui.play', 'Play slideshow') : t('ui.pause', 'Pause slideshow'));
+    slides.forEach(function (s, i) { s.setAttribute('aria-label', (i + 1) + ' of ' + slides.length); });
+    dots.forEach(function (d, i) { d.setAttribute('aria-label', 'Show slide' + ' ' + (i + 1)); });
+    if (toggle) toggle.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
   }
 
   function isPlaying() {
@@ -163,7 +227,6 @@ document.querySelectorAll('[data-year]').forEach(function (el) {
     if (!root.contains(e.relatedTarget)) { focused = false; schedule(); }
   });
   document.addEventListener('visibilitychange', schedule);
-  document.addEventListener('langchange', labels);
   window.addEventListener('resize', function () { go(index, true); });
 
   updateToggle();

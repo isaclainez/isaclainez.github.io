@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-i18n="meta.title.blog">Blog | Isac Lainez</title>
+<title>Blog | Isac Lainez</title>
 <meta name="description" content="Notes on pulsars, radio astronomy and graduate school by Isac Lainez.">
-<!-- After publishing, change images/social-card.jpg to the full address of the image -->
+<meta name="theme-color" content="#060912">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Blog | Isac Lainez">
 <meta property="og:description" content="Notes on pulsars, radio astronomy and graduate school.">
-<meta property="og:image" content="images/social-card.jpg">
+<meta property="og:image" content="https://isaclainez.github.io/images/social-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,6 +21,8 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <div class="bg-space" aria-hidden="true"></div>
 
 <header class="nav">
@@ -28,23 +30,29 @@
     <a href="index.html" class="brand">Isac Lainez</a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
     <ul class="nav-links">
-      <li><a href="index.html#research" data-i18n="nav.research">Research</a></li>
-      <li><a href="index.html#experience" data-i18n="nav.experience">Experience</a></li>
-       <!-- <li><a href="index.html#publications" data-i18n="nav.publications">Publications</a></li> -->
-      <li><a href="blog.html" aria-current="page" data-i18n="nav.blog">Blog</a></li>
-      <li><a href="photography.html" data-i18n="nav.photography">Photography</a></li>
-      <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
-      <li><button class="lang-toggle" type="button" data-lang-toggle lang="es" aria-label="Ver en español">ES</button></li>
-      <li><a class="nav-cv" href="files/Isac_Lainez_CV.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">CV</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="experience.html">Experience</a></li>
+       <!-- <li><a href="research.html#publications">Publications</a></li> -->
+      <li><a href="posters.html" data-es="Pósteres">Posters</a></li>
+      <li><a href="blog.html" aria-current="page">Blog</a></li>
+      <li><a href="photography.html">Photography</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a class="nav-cv" href="CV/Isac_CV_GRADUATED_SCHOOL_website.pdf" target="_blank" rel="noopener">CV</a></li>
     </ul>
+    <div class="nav-tools">
+      <select class="lang-select notranslate" data-lang-select aria-label="Language">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
   </div>
 </header>
 
-<main class="container">
+<main class="container" id="main">
 
   <header class="page-header banner">
     <h1>Blog</h1>
-    <p data-i18n="blog.intro">
+    <p>
       A personal space to share my journey in astrophysics, from pulsars and radio astronomy to the
       ideas and experiences that have shaped my path as a graduate student. As my research develops,
       I'll share my work, insights and publications here.
@@ -67,8 +75,8 @@
     -->
 
     <div class="empty">
-      <h3 data-i18n="blog.empty.title">No posts yet</h3>
-      <p data-i18n="blog.empty.text">The first one is on its way. Until then, you can reach me at
+      <h2>No posts yet</h2>
+      <p>The first one is on its way. Until then, you can reach me at
         <a href="mailto:isac.lainez@upr.edu">isac.lainez@upr.edu</a>.</p>
     </div>
 
@@ -78,13 +86,14 @@
 
 <footer class="footer footer-home">
   <a href="index.html" class="imgtxt">
-    <img src="images/Webb_spacecraft_artist_s_impression_pillars_dt Background Removed.png" width="250" alt="">
-    <span data-i18n="footer.home">Home</span>
+    <img src="images/webb-footer.png" width="250" height="250" alt="">
+    <span>Home</span>
   </a>
   <p class="footer-copy">© <span data-year>2026</span> Isac Lainez</p>
+  <p class="credit notranslate">Galaxy images, dithered from the originals (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>): Stephan's Quintet by <a href="https://esawebb.org/images/weic2208b/" target="_blank" rel="noopener">NASA, ESA, CSA, and STScI</a>; spiral galaxy LEDA 2046648 by <a href="https://esawebb.org/images/potm2301a/" target="_blank" rel="noopener">ESA/Webb, NASA &amp; CSA, A. Martel</a>.</p>
 </footer>
 
-<script src="i18n.js"></script>
 <script src="script.js"></script>
+<script src="translate.js"></script>
 </body>
 </html>
