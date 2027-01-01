@@ -119,6 +119,99 @@ main { text-shadow: var(--glow); }
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--rule);
 }
+/* ---------- Pixel martian walking along the menu (script.js adds it) ----------
+   martian.png has six 16 x 18 frames: four steps and two waves, drawn here at double size.
+   To remove it, delete this block and the "Martian" part of script.js. */
+.martian-path { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* the menu stays in front of him, so he never covers a link */
+.brand, .nav-toggle, .nav-tools, .nav-links a { position: relative; z-index: 1; }
+.martian {
+  position: absolute;
+  left: -32px; bottom: 0;
+  width: 32px; height: 36px;
+  pointer-events: auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: martian-walk 90s linear infinite;   /* script.js sets the time from the screen width */
+}
+.martian i {
+  display: block;
+  width: 32px; height: 36px;
+  background: url("images/martian.png") 0 0 / 192px 36px no-repeat;
+  image-rendering: pixelated;
+  animation: martian-steps .8s steps(4) infinite;
+}
+/* in percent, so the same steps work at any size: one frame is 20% */
+@keyframes martian-steps { to { background-position: 80% 0; } }
+/* across the menu, turn around, and back */
+@keyframes martian-walk {
+  0% { transform: translateX(0); }
+  49% { transform: translateX(calc(100vw + 32px)); }
+  50% { transform: translateX(calc(100vw + 32px)) scaleX(-1); }
+  99% { transform: translateX(0) scaleX(-1); }
+  100% { transform: translateX(0); }
+}
+/* he stops and waves when you point at him (with a mouse: a touch screen would leave him waving) */
+@media (hover: hover) {
+  .martian:hover { animation-play-state: paused; }
+  .martian:hover i { animation: martian-wave .5s steps(2) infinite; }
+}
+.martian.hide, .martian.taken { animation-play-state: paused; }
+@keyframes martian-wave { from { background-position: 80% 0; } to { background-position: 120% 0; } }
+/* he ducks behind the line, peeks out with his eyes, ducks again, and comes back */
+.martian.hide i { animation: martian-hide 5s; }
+@keyframes martian-hide {
+  0% { transform: translateY(0); }
+  4% { transform: translateY(-6px); }
+  10%, 30% { transform: translateY(36px); }
+  36%, 56% { transform: translateY(18px); }
+  60%, 74% { transform: translateY(36px); }
+  80%, 92% { transform: translateY(18px); }
+  100% { transform: translateY(0); }
+}
+/* the secret: three quick clicks and a saucer takes him away, then brings him back */
+.martian.taken i { transform-origin: 50% 0; animation: martian-taken 9s; }
+@keyframes martian-taken {
+  0% { transform: translateY(36px); }
+  4% { transform: translateY(-6px); }
+  7%, 22% { transform: none; opacity: 1; }
+  34% { transform: translateY(-10px) scale(.25); opacity: 1; }
+  35%, 76% { transform: translateY(-10px) scale(.25); opacity: 0; }
+  77% { transform: translateY(-10px) scale(.25); opacity: 1; }
+  88%, 100% { transform: none; opacity: 1; }
+}
+.martian .saucer { display: none; }
+.martian.taken .saucer {
+  display: block;
+  position: absolute;
+  left: -8px; top: -25px;
+  width: 48px; height: 18px;
+  background: url("images/ufo.png") 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+  animation: saucer-trip 9s both;
+}
+.martian .saucer::after {
+  content: "";
+  position: absolute;
+  left: 4px; top: 18px;
+  width: 40px; height: 72px;
+  background: url("images/beam.png") 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  opacity: 0;
+  animation: saucer-beam 9s step-end;
+}
+@keyframes saucer-trip {
+  0%, 7% { transform: translate(-260px, -60px); }
+  16%, 37% { transform: none; }
+  45% { transform: translate(420px, -70px); }
+  60% { transform: translate(-420px, -70px); }
+  70%, 91% { transform: none; }
+  100% { transform: translate(260px, -70px); }
+}
+@keyframes saucer-beam { 0% { opacity: 0; } 18% { opacity: .75; } 35% { opacity: 0; } 73% { opacity: .75; } 89% { opacity: 0; } }
+
 .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
 .brand {
@@ -665,6 +758,28 @@ blockquote cite { display: block; margin-top: 12px; font-family: var(--sans); fo
 
 /* Pages made of sections (research and experience) */
 .page-top .page-header { margin-bottom: 0; }
+
+/* ---------- Page not found (404.html) ---------- */
+.lost { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: end; }
+.lost .hero-actions { margin-top: 32px; }
+/* every drawing at five times its size, so all the pixels match */
+.abduction { position: relative; height: 250px; overflow: hidden; border-bottom: 1px solid var(--rule-strong); }
+.abduction i { position: absolute; background: 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+.abduction .saucer { right: 30px; top: 24px; width: 120px; height: 45px; background-image: url("images/ufo.png"); }
+.abduction .beam { right: 40px; top: 69px; width: 100px; height: 180px; background-image: url("images/beam.png"); opacity: .6; }
+.abduction .paper { right: 55px; top: 130px; width: 70px; height: 85px; background-image: url("images/page.png"); animation: page-taken 6s linear infinite; }
+.abduction .alien {
+  left: 50px; bottom: 0;
+  width: 80px; height: 90px;
+  background: url("images/martian.png") 80% 0 / 600% 100% no-repeat;
+  animation: martian-wave .8s steps(2) infinite;
+}
+@keyframes page-taken {
+  0%, 8% { transform: translateY(34px); }
+  70% { transform: translateY(-90px) scale(.25); opacity: 1; }
+  71%, 100% { transform: translateY(-90px) scale(.25); opacity: 0; }
+}
+@media (max-width: 860px) { .lost { grid-template-columns: minmax(0, 1fr); gap: 32px; } .abduction { max-width: 360px; } }
 .page-top + .section { padding-top: 72px; }
 
 /* ---------- Blog ---------- */
@@ -685,6 +800,15 @@ blockquote cite { display: block; margin-top: 12px; font-family: var(--sans); fo
 .post-card:hover h3 { color: var(--radio); }
 
 .empty { padding: 48px 28px; border: 1px dashed var(--rule-strong); border-radius: 12px; text-align: center; color: var(--ink-2); }
+/* the pixel alien writing the first post: four frames of 32 x 25, drawn at four times their size */
+.alien-writing {
+  width: 128px; height: 100px;
+  margin: 0 auto 24px;
+  background: url("images/alien-writing.png") 0 0 / 400% 100% no-repeat;
+  image-rendering: pixelated;
+  animation: alien-writing 2s steps(4) infinite;
+}
+@keyframes alien-writing { to { background-position: 133.333% 0; } }
 .empty h2 { margin-bottom: 8px; font-family: var(--serif); font-size: 1.7rem; color: var(--ink); }
 
 /* ---------- Photo gallery ---------- */
@@ -968,6 +1092,7 @@ body { top: 0 !important; }
 @media (prefers-reduced-motion: reduce) {
   html, .carousel-track { scroll-behavior: auto; }
   .pulse { animation: none; clip-path: none; }
+  .martian-path { display: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 

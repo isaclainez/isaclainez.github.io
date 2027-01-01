@@ -98,6 +98,61 @@ document.querySelectorAll('[data-year]').forEach(function (el) {
   document.querySelectorAll('.hero, .section').forEach(function (section) { middle.observe(section); });
 })();
 
+// ---------- Martian: walks along the menu, waves, hides and has a secret (see style.css) ----------
+(function () {
+  var nav = document.querySelector('.nav');
+  if (!nav) return;
+  var SPEED = 30;   // pixels per second
+
+  var path = document.createElement('div');
+  path.className = 'martian-path';
+  path.setAttribute('aria-hidden', 'true');
+  path.innerHTML = '<div class="martian"><b class="saucer"></b><i></i></div>';
+  nav.appendChild(path);
+
+  // one lap = across the menu and back
+  var martian = path.firstChild;
+  var lap = Math.round((nav.offsetWidth + 32) * 2 / SPEED);
+  martian.style.animationDuration = lap + 's';
+
+  var walk = martian.getAnimations && martian.getAnimations()[0];
+  if (!walk) return;   // no animation: the visitor asked for less motion
+
+  // he starts next to the name, and keeps his place when you change pages
+  var place = null;
+  try { place = sessionStorage.getItem('martian'); } catch (e) {}
+  walk.currentTime = Number(place) || lap * 1000 * 0.12;
+  window.addEventListener('pagehide', function () {
+    try { sessionStorage.setItem('martian', walk.currentTime); } catch (e) {}
+  });
+
+  // he hides when you click him, and now and then just because
+  function hide() {
+    if (martian.classList.contains('hide') || martian.classList.contains('taken')) return;
+    martian.classList.add('hide');
+    setTimeout(function () { martian.classList.remove('hide'); }, 5000);
+  }
+  function hideSometimes() {
+    hide();
+    setTimeout(hideSometimes, 15000 + Math.random() * 15000);
+  }
+  setTimeout(hideSometimes, 8000);
+
+  // the secret: click him three times in a row and a flying saucer takes him for a ride
+  var clicks = 0, forget;
+  martian.addEventListener('click', function () {
+    if (martian.classList.contains('taken')) return;
+    clicks += 1;
+    clearTimeout(forget);
+    forget = setTimeout(function () { clicks = 0; }, 1500);
+    if (clicks < 3) { hide(); return; }
+    clicks = 0;
+    martian.classList.remove('hide');
+    martian.classList.add('taken');
+    setTimeout(function () { martian.classList.remove('taken'); }, 9000);
+  });
+})();
+
 // ---------- Mobile navigation ----------
 (function () {
   var nav = document.querySelector('.nav');
