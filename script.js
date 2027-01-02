@@ -288,6 +288,43 @@ document.querySelectorAll('[data-year]').forEach(function (el) {
   render();
 })();
 
+// ---------- Photo strip: the photo you point at opens and develops (photography page) ----------
+(function () {
+  var strip = document.querySelector('.film');
+  if (!strip) return;
+  var photos = Array.prototype.slice.call(strip.querySelectorAll('.photo'));
+  var phone = window.matchMedia('(max-width: 719px)');
+
+  function open(photo) {
+    photos.forEach(function (p) { p.classList.toggle('open', p === photo); });
+  }
+  photos.forEach(function (p) {
+    p.addEventListener('mouseenter', function () { if (!phone.matches) open(p); });
+    p.addEventListener('focus', function () { if (!phone.matches) open(p); });
+  });
+
+  // on a big touch screen the first tap opens the photo and the second one shows it full size
+  var ready = true;
+  strip.addEventListener('pointerdown', function (e) {
+    var p = e.target.closest('.photo');
+    ready = phone.matches || !p || p.classList.contains('open');
+  });
+  strip.addEventListener('click', function (e) {
+    if (!ready) e.stopPropagation();
+    ready = true;
+  }, true);
+
+  // when you arrive the strip develops its second photo, the VLA; on a phone, each one as it reaches the middle
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      if (phone.matches) entry.target.classList.add('open');
+      else if (!strip.querySelector('.open')) open(photos[1] || photos[0]);
+    });
+  }, { rootMargin: '-35% 0px -35% 0px' });
+  photos.forEach(function (p) { seen.observe(p); });
+})();
+
 // ---------- Photo lightbox (photography page) ----------
 (function () {
   var box = document.getElementById('lightbox');

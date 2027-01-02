@@ -811,38 +811,71 @@ blockquote cite { display: block; margin-top: 12px; font-family: var(--sans); fo
 @keyframes alien-writing { to { background-position: 133.333% 0; } }
 .empty h2 { margin-bottom: 8px; font-family: var(--serif); font-size: 1.7rem; color: var(--ink); }
 
-/* ---------- Photo gallery ---------- */
-.gallery { columns: 3 280px; column-gap: 16px; padding-bottom: 64px; }
+/* ---------- Photo gallery: a strip of tall photos ----------
+   Every photo waits as a night picture made of dots. The open one is wide and in color:
+   --develop is a band of dots that slides down and takes the night picture with it. It is written here,
+   not in a file, so it also works when you open the page from your folder. */
+.film {
+  --develop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='1000' shape-rendering='crispEdges'%3E%3Cpath d='M0 16h4v4h-4zM8 24h4v4h-4zM0 32h4v4h-4zM8 40h4v4h-4zM0 48h4v4h-4zM8 48h4v4h-4zM0 56h4v4h-4zM8 56h4v4h-4zM0 64h4v4h-4zM8 64h4v4h-4zM4 68h4v4h-4zM0 72h4v4h-4zM8 72h4v4h-4zM0 80h4v4h-4zM8 80h4v4h-4zM4 84h4v4h-4zM0 88h4v4h-4zM8 88h4v4h-4zM12 92h4v4h-4zM0 96h4v4h-4zM8 96h4v4h-4zM4 100h4v4h-4zM12 100h4v4h-4zM0 104h4v4h-4zM8 104h4v4h-4zM12 108h4v4h-4zM0 112h4v4h-4zM8 112h4v4h-4zM4 116h4v4h-4zM12 116h4v4h-4zM0 120h4v4h-4zM8 120h4v4h-4zM4 124h4v4h-4zM12 124h4v4h-4zM0 128h4v4h-4zM4 128h4v4h-4zM8 128h4v4h-4zM4 132h4v4h-4zM12 132h4v4h-4zM0 136h4v4h-4zM8 136h4v4h-4zM4 140h4v4h-4zM12 140h4v4h-4zM0 144h4v4h-4zM4 144h4v4h-4zM8 144h4v4h-4zM4 148h4v4h-4zM12 148h4v4h-4zM0 152h4v4h-4zM8 152h4v4h-4zM12 152h4v4h-4zM4 156h4v4h-4zM12 156h4v4h-4zM0 160h4v4h-4zM4 160h4v4h-4zM8 160h4v4h-4zM12 160h4v4h-4zM4 164h4v4h-4zM12 164h4v4h-4zM0 168h4v4h-4zM8 168h4v4h-4zM12 168h4v4h-4zM4 172h4v4h-4zM12 172h4v4h-4zM0 176h4v4h-4zM4 176h4v4h-4zM8 176h4v4h-4zM12 176h4v4h-4zM4 180h4v4h-4zM12 180h4v4h-4zM0 184h4v4h-4zM4 184h4v4h-4zM8 184h4v4h-4zM12 184h4v4h-4zM4 188h4v4h-4zM12 188h4v4h-4zM0 192h4v4h-4zM4 192h4v4h-4zM8 192h4v4h-4zM12 192h4v4h-4zM0 196h4v4h-4zM4 196h4v4h-4zM12 196h4v4h-4zM0 200h4v4h-4zM4 200h4v4h-4zM8 200h4v4h-4zM12 200h4v4h-4zM4 204h4v4h-4zM8 204h4v4h-4zM12 204h4v4h-4zM0 208h4v4h-4zM4 208h4v4h-4zM8 208h4v4h-4zM12 208h4v4h-4zM0 212h4v4h-4zM4 212h4v4h-4zM12 212h4v4h-4zM0 216h4v4h-4zM4 216h4v4h-4zM8 216h4v4h-4zM12 216h4v4h-4zM4 220h4v4h-4zM8 220h4v4h-4zM12 220h4v4h-4zM0 224h4v4h-4zM4 224h4v4h-4zM8 224h4v4h-4zM12 224h4v4h-4zM0 228h4v4h-4zM4 228h4v4h-4zM8 228h4v4h-4zM12 228h4v4h-4zM0 232h4v4h-4zM4 232h4v4h-4zM8 232h4v4h-4zM12 232h4v4h-4zM0 236h4v4h-4zM4 236h4v4h-4zM8 236h4v4h-4zM12 236h4v4h-4zM0 240h16v760h-16z'/%3E%3C/svg%3E");
+  --h: 704px;                       /* twice the 198 x 352 dot pictures, so the dots stay sharp */
+  --w: calc(var(--h) * 9 / 16);     /* all the photos are 9:16 */
+  display: flex;
+  gap: 4px;
+  width: min(100vw, 1600px);
+  height: var(--h);
+  margin: 0 0 72px calc(50% - min(50vw, 800px));
+  background: var(--space);
+}
 .photo {
   position: relative;
-  display: block;
-  width: 100%;
-  margin: 0 0 16px;
+  flex: 1 1 0;
+  min-width: 0;
   padding: 0;
   overflow: hidden;
-  break-inside: avoid;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
+  border: 0;
   background: var(--space-2);
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: zoom-in;
+  transition: flex .7s cubic-bezier(.3, .7, .2, 1);
 }
-.photo img { width: 100%; height: auto; transition: transform .5s ease; }
+.photo.open { flex: 0 0 var(--w); }
+.photo:focus-visible { outline: 3px solid var(--radio); outline-offset: -3px; }
+.photo img {
+  position: absolute;
+  top: 0; left: calc((100% - var(--w)) * var(--at, .5));
+  width: var(--w); height: var(--h);
+  max-width: none;
+  object-fit: cover;
+}
+.photo .dots {
+  image-rendering: pixelated;
+  -webkit-mask: var(--develop) 0 -240px / 16px 1000px repeat-x;
+  mask: var(--develop) 0 -240px / 16px 1000px repeat-x;
+  transition: -webkit-mask-position .9s steps(36), mask-position .9s steps(36);
+}
+.photo.open .dots { -webkit-mask-position: 0 var(--h); mask-position: 0 var(--h); }
 .photo figcaption {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 40px 18px 16px;
-  background: linear-gradient(to top, rgba(6, 9, 18, .92), transparent);
+  padding: 72px 18px 18px;
+  background: linear-gradient(to top, rgba(6, 9, 18, .94), rgba(6, 9, 18, .6) 45%, transparent);
   color: #f4f6fb;
   font-size: 15px;
-  opacity: 0;
-  transition: opacity .25s ease;
+  line-height: 1.35;
 }
-.photo figcaption small { display: block; color: #f2b48c; font-size: 13px; }
-.photo:hover img, .photo:focus-visible img { transform: scale(1.03); }
-.photo:hover figcaption, .photo:focus-visible figcaption { opacity: 1; }
+.photo figcaption small { display: block; margin-bottom: 2px; color: #f2b48c; font-size: 13px; }
+@media (max-height: 800px), (max-width: 1000px) { .film { --h: 528px; } }
+@media (max-width: 1000px) { .photo:not(.open) figcaption { opacity: 0; } }
+/* on a phone the photos go one under the other, and develop as they reach the middle of the screen */
+@media (max-width: 719px) {
+  .film { --w: min(100vw, 480px); --h: calc(var(--w) * 16 / 9); flex-direction: column; align-items: center; height: auto; }
+  .photo, .photo.open { flex: none; width: var(--w); height: var(--h); }
+  .photo:not(.open) figcaption { opacity: 1; }
+  .photo .dots { -webkit-mask-size: 20px 1250px; mask-size: 20px 1250px; }
+  .photo:not(.open) .dots { -webkit-mask-position: 0 -300px; mask-position: 0 -300px; }
+}
 
 .lightbox {
   width: min(1000px, 94vw);
@@ -1050,7 +1083,6 @@ blockquote cite { display: block; margin-top: 12px; font-family: var(--sans); fo
   .slide figcaption { justify-content: flex-start; gap: 8px; padding: 22px 22px 84px; }
   .slide-title { font-size: 1.9rem; }
   .carousel-bar { left: 22px; right: 22px; bottom: 22px; }
-  .photo figcaption { opacity: 1; }
   .poster-grid { grid-template-columns: minmax(0, 1fr); }
   .poster-card { padding: 20px; }
 }

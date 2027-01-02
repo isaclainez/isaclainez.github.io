@@ -64,40 +64,48 @@
     To add a photo, copy one <button class="photo"> block.
     data-meta    = short line shown above the caption (place and date)
     data-caption = longer text shown in the full-size view
+    Each photo has two pictures: the real one, and its night version in dots (class="dots", 198 x 352),
+    which dissolves when the photo opens. Without the second one the photo is simply always in color.
+    --at moves a tall slice to the left (0) or right (1), so the subject shows while it is closed.
   -->
-  <section class="gallery" aria-label="Photo gallery">
+  <section class="film" aria-label="Photo gallery">
 
-    <button class="photo" type="button" data-meta="Tela, Honduras, October 14, 2023"
+    <button class="photo" style="--at: .45" type="button" data-meta="Tela, Honduras, October 14, 2023"
             data-caption="Taken on the beach in Tela, Honduras, after the annular eclipse.">
       <img src="images/tela_space-2.jpg" alt="Beach in Tela, Honduras, after the annular eclipse" loading="lazy">
+      <img class="dots" src="images/dots-tela.png" alt="" loading="lazy">
       <figcaption><small>Oct 14, 2023</small>Tela, Honduras</figcaption>
     </button>
 
-    <button class="photo" type="button" data-meta="New Mexico, June 4, 2026"
+    <button class="photo" style="--at: .3" type="button" data-meta="New Mexico, June 4, 2026"
             data-caption="The Very Large Array in New Mexico, with the antennas visible in the distance.">
       <img src="images/vla.jpg" alt="Antennas of the Very Large Array in New Mexico" loading="lazy">
+      <img class="dots" src="images/dots-vla.png" alt="" loading="lazy">
       <figcaption><small>Jun 4, 2026</small><span data-es="Very Large Array, Nuevo México">Very Large Array, New Mexico</span></figcaption>
     </button>
 
-    <button class="photo" type="button" data-meta="Green Bank, West Virginia, June 2, 2025"
+    <button class="photo" style="--at: .48" type="button" data-meta="Green Bank, West Virginia, June 2, 2025"
             data-caption="The 100-meter Robert C. Byrd Green Bank Telescope at the Green Bank Observatory in West Virginia.">
       <img src="images/gbt.jpg" alt="The Green Bank Telescope in West Virginia" loading="lazy">
+      <img class="dots" src="images/dots-gbt.png" alt="" loading="lazy">
       <figcaption><small>Jun 2, 2025</small><span>Green Bank Telescope, West Virginia</span></figcaption>
     </button>
 
-    <button class="photo" type="button" data-meta="Flight from FL to PR, 2025" data-caption="A scenic flight from Florida to Puerto Rico.">
+    <button class="photo" style="--at: .62" type="button" data-meta="Flight from FL to PR, 2025" data-caption="A scenic flight from Florida to Puerto Rico.">
       <img src="images/bermudas.jpg" alt="Flight from FL to PR" loading="lazy">
+      <img class="dots" src="images/dots-flight.png" alt="" loading="lazy">
       <figcaption><small>2025</small>Flight from FL to PR</figcaption>
     </button>
 
-    <button class="photo" type="button" data-meta="Pitahaya, Puerto Rico, 2024" data-caption="A beautiful sunset over the ocean in Pitahaya.">
-
+    <button class="photo" style="--at: .35" type="button" data-meta="Pitahaya, Puerto Rico, 2024" data-caption="A beautiful sunset over the ocean in Pitahaya.">
       <img src="images/milkyway.jpg" alt="The Milky Way in the night sky" loading="lazy">
+      <img class="dots" src="images/dots-pitahaya.png" alt="" loading="lazy">
       <figcaption><small>2024</small>Pitahaya, Puerto Rico</figcaption>
     </button>
 
-    <button class="photo" type="button" data-meta="Playa Sucia, Puerto Rico, 2024" data-caption="A beautiful beach scene in Playa Sucia.">
+    <button class="photo" style="--at: .6" type="button" data-meta="Playa Sucia, Puerto Rico, 2024" data-caption="A beautiful beach scene in Playa Sucia.">
       <img src="images/playa.jpg" alt="Playa Sucia, Puerto Rico" loading="lazy">
+      <img class="dots" src="images/dots-playa.png" alt="" loading="lazy">
       <figcaption><small>2024</small>Playa Sucia, Puerto Rico</figcaption>
     </button>
 
